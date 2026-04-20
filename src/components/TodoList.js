@@ -1,16 +1,20 @@
-import React from 'react'
+import React from "react";
+import TodoItem from "./TodoItem";
 
-function TodoList(props) {
+export default function TodoList({ todos, deleteTodo, toggleTodo, editTodo }) {
   return (
-    <li className="list-item">
-        {props.item}
-        <span className='icons'>
-        <i class="fa-solid fa-trash icon-delete" onClick={e=>{
-            props.deleteItem(props.index)
-        }}></i>
-        </span>
-    </li>
-  )
+    <div>
+      {todos.map(todo => (
+        <TodoItem
+          key={todo.id}
+          todo={todo}
+          deleteTodo={deleteTodo}
+          toggleTodo={toggleTodo}
+          editTodo={editTodo}
+        />
+      ))}
+    </div>
+  );
 }
 
-export default TodoList
+

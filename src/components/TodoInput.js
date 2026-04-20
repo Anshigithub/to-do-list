@@ -1,32 +1,23 @@
 import React, { useState } from "react";
 
-function TodoInput(props) {
-    const [inputText,setInputText] = useState('');
-    const handleEnterPress = (e)=>{
-        if(e.keyCode===13){
-            props.addList(inputText)
-            setInputText("")
-        }
-    }
+export default function TodoInput({ addTodo }) {
+  const [text, setText] = useState("");
+
+  const handleAdd = () => {
+    if (!text.trim()) return;
+    addTodo(text);
+    setText("");
+  };
+
   return (
-    <div className="input-container">
+    <div className="input-box">
       <input
         type="text"
-        className="input-box-todo"
-        placeholder="Enter your List"
-        value={inputText}
-        onChange={e=>{
-            setInputText(e.target.value)
-        }}
-        onKeyDown={handleEnterPress}
+        placeholder="Enter task..."
+        value={text}
+        onChange={(e) => setText(e.target.value)}
       />
-      <button className="add-btn" 
-      onClick={()=>{
-        props.addList(inputText)
-        setInputText("")
-      }}>ADD</button>      
+      <button onClick={handleAdd}>Add</button>
     </div>
   );
 }
-
-export default TodoInput;
